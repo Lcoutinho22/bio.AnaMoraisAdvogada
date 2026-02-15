@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Ana Morais | Advocacia Especializada</title>
+    <meta name="description" content="Soluções jurídicas com excelência e ética. Direito Civil, Família e Consultoria Empresarial.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- PALETA DE CORES ANA MORAIS ADVOCACIA --- */
+        :root {
+            /* Dourados baseados no logo */
+            --primary-gold: #D4AF37; 
+            --secondary-gold: #AA8C2C; 
+            --brand-dark: #0f0f0f; 
+            --brand-black: #050505;
+            
+            /* Tons Neutros */
+            --text-main: #F4F4F4; 
+            --text-muted: #B0B0B0; 
+            
+            /* Variáveis de Componentes (Modo Escuro - Padrão) */
+            --bg-body-img: url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop'); /* Escritório/Livros Escuros */
+            --bg-overlay: rgba(5, 5, 5, 0.92); 
+            --bg-card: rgba(20, 20, 20, 0.95);
+            --border-glass: rgba(212, 175, 55, 0.2);
+            --shadow-glass: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
+            
+            --btn-bg: rgba(255, 255, 255, 0.03);
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --gold-gradient: linear-gradient(135deg, var(--primary-gold) 0%, var(--secondary-gold) 100%);
+            
+            --font-body: 'Montserrat', sans-serif;
+            --font-title: 'Cormorant Garamond', serif; /* Fonte clássica e elegante */
+        }
+
+        /* --- TEMA CLARO (Opcional) --- */
+        body.light-theme {
+            --bg-overlay: rgba(245, 240, 230, 0.95);
+            --bg-card: #FFFFFF;
+            --text-main: #1A1A1A;
+            --text-muted: #5A5A5A;
+            --brand-dark: #FFFFFF; /* Inversão para botões */
+            --border-glass: rgba(212, 175, 55, 0.3);
+            --btn-bg: rgba(0, 0, 0, 0.03);
+            --input-bg: rgba(0, 0, 0, 0.03);
+        }
+
+        /* --- GERAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        a { text-decoration: none !important; color: inherit; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-image: var(--bg-body-img); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            color: var(--text-main); padding: 20px 0; overflow-x: hidden;
+        }
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-overlay); z-index: -1; backdrop-filter: blur(5px);
+        }
+
+        /* --- SCROLL REVEAL --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- CARD PRINCIPAL --- */
+        .glass-card {
+            width: 100%; max-width: 480px;
+            position: relative;
+            background: var(--bg-card); 
+            border: 1px solid var(--border-glass); 
+            box-shadow: var(--shadow-glass);
+            border-radius: 2px; /* Bordas mais retas para passar seriedade */
+            padding: 50px 30px; text-align: center;
+            overflow: hidden; z-index: 1;
+        }
+
+        .theme-toggle {
+            position: absolute; top: 20px; right: 20px;
+            background: transparent; border: 1px solid var(--border-glass);
+            color: var(--primary-gold); width: 35px; height: 35px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;
+        }
+
+        /* --- HEADER --- */
+        .profile-logo {
+            width: 180px; height: auto; object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 25px; 
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.1));
+        }
+        
+        h1 { font-family: var(--font-title); font-size: 2.4rem; margin-bottom: 0px; color: var(--primary-gold); font-weight: 600; letter-spacing: 1px; text-transform: uppercase;}
+        h2 { font-family: var(--font-body); font-size: 0.75rem; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 30px; color: var(--text-muted); margin-top: 5px; border-top: 1px solid var(--border-glass); display: inline-block; padding-top: 10px;}
+        
+        .bio-text { font-size: 0.9rem; color: var(--text-muted); max-width: 95%; margin: 0 auto 35px auto; line-height: 1.8; font-weight: 300; }
+
+        /* --- BOTOES AÇÃO --- */
+        .action-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 45px; }
+        
+        .btn-action {
+            background: var(--btn-bg); border: 1px solid var(--border-glass); border-radius: 4px; padding: 18px;
+            display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 15px;
+            position: relative; overflow: hidden;
+        }
+        .btn-action::before {
+            content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 3px; background: var(--primary-gold); transition: 0.3s;
+        }
+        .btn-action:hover { 
+            background: rgba(212, 175, 55, 0.05); transform: translateX(5px); 
+        }
+        .btn-action:hover::before { width: 100%; opacity: 0.1; }
+        
+        .btn-action i { font-size: 1.2rem; color: var(--primary-gold); }
+        .btn-action span { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; color: var(--text-main);}
+
+        /* --- TITULOS DE SEÇÃO --- */
+        .section-header { text-align: center; margin: 50px 0 30px 0; position: relative; }
+        .section-header h3 { 
+            font-family: var(--font-title); font-size: 1.8rem; color: var(--primary-gold); 
+            font-weight: 400; position: relative; display: inline-block; padding-bottom: 10px;
+        }
+        .section-header h3::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 40px; height: 1px; background: var(--secondary-gold);
+        }
+
+        /* --- SOBRE (Minimalista) --- */
+        .about-card {
+            background: var(--btn-bg); border-radius: 2px; padding: 30px; text-align: center;
+            border: 1px solid var(--border-glass);
+        }
+        .about-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; }
+        .about-highlight { color: var(--primary-gold); font-weight: 600; }
+
+        /* --- CARROSSEL SERVIÇOS --- */
+    /* ... (Mantenha o resto do CSS anterior igual, altere apenas abaixo) ... */
+
+    /* --- NOVOS CARDS DE SERVIÇOS (GRID COMPACTO) --- */
+    .carousel-track-manual { 
+        display: grid; 
+        grid-template-columns: 1fr 1fr; /* Divide em 2 colunas */
+        gap: 12px; 
+        overflow: visible; /* Remove a rolagem lateral */
+        padding: 0 0 20px 0;
+        width: 100%;
+    }
+
+    .service-card {
+        min-width: 0; /* Remove a largura fixa gigante */
+        width: 100%; /* Adapta ao tamanho da coluna */
+        min-height: 190px; /* Altura mais compacta */
+        background: var(--btn-bg); 
+        border: 1px solid var(--border-glass); 
+        border-radius: 4px; 
+        padding: 20px 15px; 
+        text-align: center; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: space-between; 
+        gap: 10px;
+        transition: 0.4s;
+    }
+
+    .service-card:hover { 
+        border-color: var(--primary-gold); 
+        background: rgba(212, 175, 55, 0.05);
+        transform: translateY(-3px); 
+    }
+    
+    /* Faz o último card ocupar a largura total se for ímpar (ex: 3 cards) */
+    .service-card:last-child:nth-child(odd) {
+        grid-column: span 2; 
+        flex-direction: column; /* Opcional: Deixa o card largo na horizontal */
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* Ajustes internos do card para ficar mais delicado */
+    .service-icon { font-size: 1.5rem; color: var(--primary-gold); margin-bottom: 5px; }
+    .service-title { font-family: var(--font-title); font-size: 1.1rem; color: var(--text-main); margin-bottom: 2px; }
+    .service-desc { font-size: 0.7rem; color: var(--text-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    
+    .service-btn {
+        margin-top: auto;
+        background: transparent; 
+        border: 1px solid var(--border-glass); 
+        color: var(--primary-gold);
+        padding: 8px; 
+        width: 100%; 
+        font-size: 0.6rem; 
+        font-weight: 600;
+        text-transform: uppercase; 
+        cursor: pointer; 
+        letter-spacing: 1px;
+        border-radius: 2px;
+    }
+    .service-btn:hover { background: var(--primary-gold); color: var(--brand-black); border-color: transparent;}
+
+        /* --- RESULTADOS/ÁREAS --- */
+        .area-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .area-item { 
+            position: relative; height: 120px; overflow: hidden; border-radius: 4px; border: 1px solid var(--border-glass);
+        }
+        .area-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: 0.5s; }
+        .area-item:hover img { opacity: 0.3; transform: scale(1.1); }
+        .area-caption { 
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%;
+            text-align: center; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; 
+            letter-spacing: 1px; color: var(--primary-gold); pointer-events: none;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+        }
+
+        /* --- DEPOIMENTOS --- */
+        .feedback-card { 
+            width: 260px; background: var(--btn-bg); border-left: 2px solid var(--primary-gold);
+            padding: 25px; text-align: left; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; 
+            margin-right: 15px;
+        }
+        .feedback-text { font-family: var(--font-title); font-size: 1rem; font-style: italic; color: var(--text-muted); line-height: 1.5; }
+        .feedback-author { font-size: 0.65rem; font-weight: 600; color: var(--primary-gold); text-transform: uppercase; letter-spacing: 1px; margin-top: 10px;}
+
+        /* --- FAQ --- */
+        .faq-item { border-bottom: 1px solid var(--border-glass); margin-bottom: 10px; }
+        .faq-question { padding: 15px 0; font-size: 0.9rem; color: var(--text-main); display: flex; justify-content: space-between; cursor: pointer; letter-spacing: 0.5px; }
+        .faq-answer { max-height: 0; overflow: hidden; padding: 0; font-size: 0.85rem; color: var(--text-muted); transition: 0.3s; line-height: 1.6; text-align: left;}
+        .faq-item.active .faq-answer { max-height: 150px; padding-bottom: 20px; }
+
+        /* --- FORMULARIO --- */
+        .schedule-form { background: var(--btn-bg); padding: 30px 20px; text-align: left; margin-bottom: 10px; border: 1px solid var(--border-glass); border-radius: 4px; }
+        .form-label { display: block; font-size: 0.6rem; color: var(--primary-gold); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1.5px; }
+        
+        .form-input, .form-select, textarea.form-input { 
+            width: 100%; padding: 12px; border: 1px solid var(--border-glass); 
+            background: var(--input-bg); color: var(--text-main); outline: none; font-size: 0.9rem; border-radius: 2px;
+        }
+        .form-input:focus, .form-select:focus { border-color: var(--primary-gold); background: rgba(0,0,0,0.2); }
+        textarea.form-input { resize: vertical; min-height: 100px; }
+        
+        .btn-schedule { 
+            width: 100%; background: var(--gold-gradient); color: #000; 
+            padding: 16px; border: none; font-weight: 600; letter-spacing: 1px;
+            text-transform: uppercase; cursor: pointer; display: flex; justify-content: center; gap: 10px; margin-top: 20px;
+            border-radius: 2px; transition: 0.3s;
+        }
+        .btn-schedule:hover { filter: brightness(1.1); box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2); }
+
+        /* --- FOOTER --- */
+        .footer { border-top: 1px solid var(--border-glass); padding-top: 40px; margin-top: 50px; font-size: 0.7rem; color: var(--text-muted); opacity: 0.7; }
+        .social-icons { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; }
+        .social-icons a { font-size: 1.2rem; color: var(--text-main); transition: 0.3s; }
+        .social-icons a:hover { color: var(--primary-gold); }
+        .coutinho-brand { color: var(--primary-gold); text-decoration: none; font-size: 0.6rem; letter-spacing: 1px; display: block; margin-top: 10px;}
+
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-adjust"></i></button>
+
+        <div class="reveal">
+            <img src="logo.png" alt="Ana Morais Advocacia" class="profile-logo">
+            
+            <h1>Ana Morais</h1>
+            <h2>Advogada</h2>
+            
+            <p class="bio-text">
+                Defesa estratégica e soluções jurídicas com excelência. Atuação pautada na ética, transparência e na incansável busca pelos direitos do cliente.
+            </p>
+
+            <div class="action-grid">
+                <a href="https://wa.me/SEU_NUMERO" class="btn-action">
+                    <i class="fab fa-whatsapp"></i> 
+                    <span>Atendimento Online</span>
+                </a>
+                <a href="#areas" class="btn-action">
+                    <i class="fas fa-gavel"></i> 
+                    <span>Áreas de Atuação</span>
+                </a>
+                <a href="#contato" class="btn-action">
+                    <i class="fas fa-file-contract"></i> 
+                    <span>Solicitar Análise</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="section-header"><h3>O Escritório</h3></div>
+            <div class="about-card">
+                <p class="about-text">
+                    Entendemos que cada caso carrega uma história única. Nossa missão é oferecer segurança jurídica através de um atendimento <span class="about-highlight">humanizado e técnico</span>, descomplicando o direito para você e sua empresa.
+                </p>
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="section-header" id="servicos"><h3>Serviços Jurídicos</h3></div>
+            <div class="carousel-container">
+                <div class="carousel-track-manual">
+                    
+                    <div class="service-card">
+                        <i class="fas fa-comments service-icon"></i>
+                        <div class="service-title">Consulta</div>
+                        <div class="service-desc">Atendimento presencial ou online para esclarecimento de dúvidas e orientação legal estratégica.</div>
+                        <button onclick="falarSobre('Consulta Jurídica')" class="service-btn">Agendar</button>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-file-signature service-icon"></i>
+                        <div class="service-title">Contratos</div>
+                        <div class="service-desc">Elaboração, revisão e análise de riscos em contratos civis e empresariais para sua segurança.</div>
+                        <button onclick="falarSobre('Análise Contratual')" class="service-btn">Solicitar</button>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-scale-balanced service-icon"></i>
+                        <div class="service-title">Processos</div>
+                        <div class="service-desc">Atuação contenciosa em ações judiciais, acompanhando seu caso da primeira instância aos tribunais.</div>
+                        <button onclick="falarSobre('Acompanhamento Processual')" class="service-btn">Consultar</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="section-header" id="areas"><h3>Áreas de Atuação</h3></div>
+            <div class="area-grid">
+                <div class="area-item">
+                    <img src="https://images.unsplash.com/photo-1635864115383-2d2c70038870?q=80&w=2070&auto=format&fit=crop" alt="Direito Civil">
+                    <div class="area-caption">Civil</div>
+                </div>
+                <div class="area-item">
+                    <img src="https://images.unsplash.com/photo-1591529865768-45c857732d84?q=80&w=2070&auto=format&fit=crop" alt="Família">
+                    <div class="area-caption">Família</div>
+                </div>
+                <div class="area-item">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop" alt="Empresarial">
+                    <div class="area-caption">Empresarial</div>
+                </div>
+                <div class="area-item">
+                    <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=2072&auto=format&fit=crop" alt="Consumidor">
+                    <div class="area-caption">Consumidor</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="reveal">
+            <div class="section-header"><h3>Dúvidas Frequentes</h3></div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">O atendimento é cobrado? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Sim, a consulta jurídica é um ato privativo do advogado e remunerado, conforme determina o Estatuto da OAB. O valor é abatido caso haja contratação posterior.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Atende todo o Brasil? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Sim, através do Processo Judicial Eletrônico e atendimento por videoconferência, conseguimos atuar em diversas comarcas.</div>
+            </div>
+        </div>
+
+        <div class="reveal" id="contato">
+            <div class="section-header"><h3>Análise Preliminar</h3></div>
+            <div class="schedule-form">
+                
+                <div class="form-group" style="margin-bottom:15px;">
+                    <label class="form-label">Nome Completo</label>
+                    <input type="text" id="clientName" class="form-input" placeholder="Digite seu nome">
+                </div>
+
+
+                <div class="form-group" style="margin-bottom:15px;">
+                    <label class="form-label">Área de Interesse</label>
+                    <select id="areaSelect" class="form-select">
+                        <option value="Não sei informar">Não sei informar</option>
+                        <option value="Direito de Família">Direito de Família</option>
+                        <option value="Contratos/Negócios">Contratos/Negócios</option>
+                        <option value="Direito do Consumidor">Direito do Consumidor</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Resumo do Caso</label>
+                    <textarea id="caseInput" class="form-input" placeholder="Descreva brevemente o que aconteceu. Seus dados são mantidos em sigilo absoluto."></textarea>
+                </div>
+
+                <button onclick="enviarAdvogada()" class="btn-schedule">
+                    <i class="fab fa-whatsapp"></i> Enviar Solicitação
+                </button>
+            </div>
+        </div>
+
+        <footer class="footer reveal">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p>ANA MORAIS ADVOCACIA © 2026</p>
+            <p>OAB/XX 00.000</p>
+            <a href="#" class="coutinho-brand">Desenvolvido por Coutinho Tech</a>
+        </footer>
+    </div>
+
+    <script>
+        // SCROLL REVEAL
+        window.addEventListener('load', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 50;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+
+        // THEME TOGGLE
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const icon = document.querySelector('.theme-toggle i');
+            if(document.body.classList.contains('light-theme')){
+                icon.classList.remove('fa-adjust');
+                icon.classList.add('fa-moon');
+            } else {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-adjust');
+            }
+        }
+
+        // FAQ INTERACTION
+        function toggleFaq(el) {
+            el.classList.toggle('active');
+            const icon = el.querySelector('i');
+            if(el.classList.contains('active')) {
+                icon.style.transform = "rotate(180deg)";
+            } else {
+                icon.style.transform = "rotate(0deg)";
+            }
+        }
+
+        // WHATSAPP FUNCTIONS
+        function enviarAdvogada() {
+            const nome = document.getElementById('clientName').value;
+            const fone = document.getElementById('clientPhone').value;
+            const area = document.getElementById('areaSelect').value;
+            const caso = document.getElementById('caseInput').value || "Prefiro explicar em áudio.";
+            
+            if(!nome || !fone) { 
+                alert("Por favor, preencha seu Nome e Telefone para entrarmos em contato."); 
+                return; 
+            }
+            
+            const text = `*Olá, Drª Ana Morais. Gostaria de uma análise preliminar.*%0A%0A` +
+                         `👤 *Nome:* ${nome}%0A` +
+                         `📞 *Contato:* ${fone}%0A` +
+                         `⚖️ *Área:* ${area}%0A` +
+                         `📝 *Resumo:* ${caso}%0A%0A` +
+                         `_Aguardo orientações._`;
+            
+            // Substitua SEU_NUMERO pelo formato internacional, ex: 5521999999999
+            window.open(`https://wa.me/SEU_NUMERO?text=${text}`, '_blank');
+        }
+
+        function falarSobre(assunto) {
+            const text = `Olá! Gostaria de mais informações sobre *${assunto}*.`;
+            window.open(`https://wa.me/SEU_NUMERO?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
